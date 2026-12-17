@@ -1,0 +1,15 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+.vscode/
+# أسرار - لا تُرفع أبداً
+.env
+*.jks
+*.keystore
+key.properties
+google-services.json
+local.properties
