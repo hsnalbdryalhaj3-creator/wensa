@@ -22,3 +22,9 @@ Flutter/Dart · Supabase (الخطة المجانية) · FCM · GitHub Actions
 
 ## ملاحظة التوقيع
 النسخة الحالية موقّعة بمفتاح تجريبي، تصلح للتجربة فقط وليس للنشر في المتاجر.
+
+## إعداد Supabase (مجاني)
+1. أنشئ مشروعاً على supabase.com (Free).
+2. Authentication > Sign In / Providers > Email: أوقف **Confirm email**.
+3. أضف في GitHub Secrets: `SUPABASE_URL` و `SUPABASE_ANON_KEY`.
+ملاحظة: بدون تأكيد البريد لا يعمل استرجاع كلمة المرور. مناسب للتجربة فقط.

@@ -3,7 +3,13 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/gold_3d_text.dart';
 import '../../shared/widgets/wensa_logo.dart';
-import '../onboarding/language_placeholder_screen.dart';
+import '../../core/app_controller.dart';
+import '../../core/fade_route.dart';
+import '../../core/l10n/strings.dart';
+import '../../data/auth_service.dart';
+import '../auth/auth_screen.dart';
+import '../onboarding/profile_placeholder_screen.dart';
+import '../onboarding/language_screen.dart';
 
 /// شاشة البداية (Splash) - تصميم معتمد.
 class SplashScreen extends StatefulWidget {
@@ -43,14 +49,16 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _goNext() {
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 500),
-        pageBuilder: (_, __, ___) => const LanguagePlaceholderScreen(),
-        transitionsBuilder: (_, anim, __, child) =>
-            FadeTransition(opacity: anim, child: child),
-      ),
-    );
+    final chosen = AppScope.of(context).hasChosenLanguage;
+    final Widget page;
+    if (!chosen) {
+      page = const LanguageScreen();
+    } else if (AuthService.isSignedIn) {
+      page = const ProfilePlaceholderScreen();
+    } else {
+      page = const AuthScreen();
+    }
+    Navigator.of(context).pushReplacement(fadeRoute(page));
   }
 
   @override
@@ -129,9 +137,10 @@ class _SplashScreenState extends State<SplashScreen>
                 const SizedBox(height: 22),
                 _rise(
                   name,
-                  const Text(
-                    'محادثات تجمعنا',
-                    style: TextStyle(
+                  Text(
+                    S.of(context).splashTagline,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
                         fontSize: 16, color: AppColors.textSecondary),
                   ),
                 ),
@@ -162,14 +171,15 @@ class _SplashScreenState extends State<SplashScreen>
               ),
             ),
           ),
-          const Positioned(
+          Positioned(
             left: 0,
             right: 0,
             bottom: 44,
             child: Text(
-              'الإصدار 0.1.0',
+              S.of(context).version,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+              style: const TextStyle(
+                  fontSize: 12, color: AppColors.textSecondary),
             ),
           ),
         ],

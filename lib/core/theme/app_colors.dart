@@ -6,5 +6,6 @@ class AppColors {
   static const gold = Color(0xFFC9A34A); // ذهبي
   static const card = Color(0xFF191A27); // البطاقات
   static const textPrimary = Color(0xFFF2F2F7);
+  static const error = Color(0xFFFF6B6B);
   static const textSecondary = Color(0xFF9A9BB0);
 }
