@@ -1,0 +1,63 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack wensa.zip if present
+        run: |
+          if [ -f wensa.zip ]; then
+            unzip -o wensa.zip -x '.github/*'
+            rm wensa.zip
+            git config user.name "wensa-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack project files"
+            git push
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android scaffold
+        run: |
+          if [ ! -d android ]; then
+            flutter create . --platforms=android --project-name wensa --org com.wensa
+          fi
+
+      - run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+        continue-on-error: true
+
+      - run: flutter test
+
+      - name: Build APK
+        run: |
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wensa-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
