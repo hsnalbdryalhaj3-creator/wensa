@@ -7,6 +7,8 @@ enum AuthError {
   weakPassword,
   rateLimited,
   confirmationRequired,
+  invalidCode,
+  samePassword,
   network,
   unknown,
 }
@@ -53,6 +55,42 @@ class AuthService {
     }
   }
 
+  /// يرسل رمزاً من 6 أرقام إلى البريد (يتطلب SMTP خاصاً وقالب يحوي {{ .Token }}).
+  static Future<void> sendRecoveryCode(String email) async {
+    if (!ready) throw const AuthFailure(AuthError.backendNotConfigured);
+    try {
+      await _client.auth.resetPasswordForEmail(email);
+    } on AuthException catch (e) {
+      throw AuthFailure(_map(e.message));
+    } catch (_) {
+      throw const AuthFailure(AuthError.network);
+    }
+  }
+
+  /// يتحقق من الرمز؛ عند النجاح تُنشأ جلسة مؤقتة تسمح بتغيير كلمة المرور.
+  static Future<void> verifyRecoveryCode(String email, String code) async {
+    if (!ready) throw const AuthFailure(AuthError.backendNotConfigured);
+    try {
+      await _client.auth
+          .verifyOTP(type: OtpType.recovery, email: email, token: code);
+    } on AuthException catch (e) {
+      throw AuthFailure(_map(e.message));
+    } catch (_) {
+      throw const AuthFailure(AuthError.network);
+    }
+  }
+
+  static Future<void> setNewPassword(String password) async {
+    if (!ready) throw const AuthFailure(AuthError.backendNotConfigured);
+    try {
+      await _client.auth.updateUser(UserAttributes(password: password));
+    } on AuthException catch (e) {
+      throw AuthFailure(_map(e.message));
+    } catch (_) {
+      throw const AuthFailure(AuthError.network);
+    }
+  }
+
   static Future<void> signOut() async {
     if (!ready) return;
     await _client.auth.signOut();
@@ -67,6 +105,10 @@ class AuthService {
     if (m.contains('rate limit') || m.contains('too many')) {
       return AuthError.rateLimited;
     }
+    if (m.contains('token') || m.contains('expired') || m.contains('otp')) {
+      return AuthError.invalidCode;
+    }
+    if (m.contains('different')) return AuthError.samePassword;
     if (m.contains('password')) return AuthError.weakPassword;
     return AuthError.unknown;
   }

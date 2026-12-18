@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../data/auth_service.dart';
 import '../../shared/widgets/wensa_logo.dart';
 import '../onboarding/profile_placeholder_screen.dart';
+import 'forgot_password_screen.dart';
 
 /// شاشة إنشاء الحساب / تسجيل الدخول (بريد وكلمة مرور) - تصميم معتمد.
 class AuthScreen extends StatefulWidget {
@@ -197,6 +198,24 @@ class _AuthScreenState extends State<AuthScreen> {
                       validator: (v) =>
                           (v ?? '').length >= 8 ? null : s.passwordShort,
                     ),
+                    if (!_signUp)
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton(
+                          onPressed: _loading
+                              ? null
+                              : () => Navigator.of(context).push(fadeRoute(
+                                  ForgotPasswordScreen(
+                                      initialEmail: _email.text.trim()))),
+                          child: Text(
+                            s.forgotLink,
+                            style: const TextStyle(
+                                color: AppColors.gold,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
                     if (_signUp) ...[
                       const SizedBox(height: 16),
                       _label(s.confirmPassword),

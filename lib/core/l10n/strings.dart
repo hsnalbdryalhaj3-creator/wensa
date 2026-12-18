@@ -77,6 +77,14 @@ class S {
         return _ar
             ? 'تأكيد البريد ما زال مفعّلاً في الخادم. عطّله من إعدادات Supabase'
             : 'Email confirmation is still enabled on the server';
+      case AuthError.invalidCode:
+        return _ar
+            ? 'الرمز غير صحيح أو انتهت صلاحيته'
+            : 'The code is incorrect or has expired';
+      case AuthError.samePassword:
+        return _ar
+            ? 'اختر كلمة مرور مختلفة عن القديمة'
+            : 'Choose a password different from the old one';
       case AuthError.network:
         return _ar
             ? 'تعذّر الاتصال، تحقق من الإنترنت'
@@ -85,6 +93,30 @@ class S {
         return _ar ? 'حدث خطأ غير متوقع' : 'Something went wrong';
     }
   }
+
+  // نسيت كلمة المرور
+  String get forgotLink => _ar ? 'نسيت كلمة المرور؟' : 'Forgot password?';
+  String get forgotSub => _ar
+      ? 'أدخل بريدك الإلكتروني وسنرسل لك رمزاً من ٦ أرقام'
+      : 'Enter your email and we will send you a 6-digit code';
+  String get sendCode => _ar ? 'إرسال الرمز' : 'Send code';
+  String get spamHint => _ar
+      ? 'إن لم يصلك الرمز خلال دقيقة، تحقق من مجلد الرسائل غير المرغوبة'
+      : 'If the code does not arrive within a minute, check your spam folder';
+  String get enterCode => _ar ? 'أدخل الرمز' : 'Enter the code';
+  String get codeSentTo => _ar ? 'أرسلنا رمزاً إلى' : 'We sent a code to';
+  String resendIn(int sec) {
+    final m = (sec ~/ 60).toString();
+    final r = (sec % 60).toString().padLeft(2, '0');
+    return _ar ? 'إعادة الإرسال بعد $m:$r' : 'Resend in $m:$r';
+  }
+
+  String get resend => _ar ? 'إعادة إرسال الرمز' : 'Resend code';
+  String get codeResent => _ar ? 'تم إرسال رمز جديد' : 'A new code was sent';
+  String get codeIncomplete =>
+      _ar ? 'أدخل الرمز المكوّن من ٦ أرقام' : 'Enter the 6-digit code';
+  String get newPassword => _ar ? 'كلمة المرور الجديدة' : 'New password';
+  String get changePassword => _ar ? 'تغيير كلمة المرور' : 'Change password';
 
   // بعد الدخول (مؤقت)
   String get profilePlaceholder =>
