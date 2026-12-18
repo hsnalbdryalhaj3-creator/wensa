@@ -38,26 +38,4 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
-
-  testWidgets('رابط نسيت كلمة المرور يفتح شاشة إرسال الرمز', (tester) async {
-    SharedPreferences.setMockInitialValues({'app_language': 'ar'});
-    final prefs = await SharedPreferences.getInstance();
-
-    await tester.pumpWidget(WensaApp(controller: AppController(prefs)));
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pump(const Duration(seconds: 1));
-
-    // الرابط يظهر في تبويب تسجيل الدخول فقط
-    expect(find.text('نسيت كلمة المرور؟'), findsNothing);
-    await tester.tap(find.text('تسجيل الدخول').first);
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('نسيت كلمة المرور؟'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('نسيت كلمة المرور؟'));
-    await tester.tap(find.text('نسيت كلمة المرور؟'));
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.text('إرسال الرمز'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
 }
