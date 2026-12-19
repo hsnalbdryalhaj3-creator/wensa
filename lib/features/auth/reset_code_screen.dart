@@ -6,7 +6,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/auth_service.dart';
 import '../../shared/widgets/wensa_input.dart';
-import '../onboarding/profile_placeholder_screen.dart';
+import '../profile/profile_gate.dart';
 
 /// الخطوة 2: إدخال الرمز وكلمة المرور الجديدة.
 class ResetCodeScreen extends StatefulWidget {
@@ -108,7 +108,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
       await AuthService.setNewPassword(_pass.text);
       if (!mounted) return;
       nav.pushAndRemoveUntil(
-          fadeRoute(const ProfilePlaceholderScreen()), (route) => false);
+          fadeRoute(const ProfileGate()), (route) => false);
     } on AuthFailure catch (e) {
       if (mounted) setState(() => _error = s.authError(e.error));
     } finally {

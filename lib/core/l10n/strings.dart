@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../data/auth_service.dart';
+import '../../data/profile_service.dart';
 
 /// نصوص بسيطة بلغتين. تُستبدل لاحقاً بنظام ترجمة كامل عند كبر عدد النصوص.
 class S {
@@ -117,6 +118,65 @@ class S {
       _ar ? 'أدخل الرمز المكوّن من ٦ أرقام' : 'Enter the 6-digit code';
   String get newPassword => _ar ? 'كلمة المرور الجديدة' : 'New password';
   String get changePassword => _ar ? 'تغيير كلمة المرور' : 'Change password';
+
+  // الملف الشخصي
+  String get profileTitle =>
+      _ar ? 'أنشئ ملفك الشخصي' : 'Create your profile';
+  String get profileSub => _ar
+      ? 'هكذا سيراك أصدقاؤك في ونسة'
+      : 'This is how friends will see you on Wensa';
+  String get avatarHint => _ar
+      ? 'الصورة اختيارية، وتُضغط تلقائياً لتوفير البيانات'
+      : 'Photo is optional and is compressed to save data';
+  String get pickPhoto => _ar ? 'اختيار صورة' : 'Choose a photo';
+  String get nameLabel => _ar ? 'الاسم' : 'Name';
+  String get nameHint => _ar ? 'اسمك الظاهر للآخرين' : 'Your display name';
+  String get usernameLabel => _ar ? 'اسم المستخدم' : 'Username';
+  String get usernameRules => _ar
+      ? 'أحرف إنجليزية وأرقام و _ فقط (٣ إلى ٢٠)'
+      : 'English letters, numbers and _ only (3 to 20)';
+  String get checking => _ar ? 'جارٍ التحقق...' : 'Checking...';
+  String get available => _ar ? 'متاح' : 'Available';
+  String get usernameTaken =>
+      _ar ? 'اسم المستخدم مأخوذ، جرّب غيره' : 'Username is taken, try another';
+  String get checkFailed =>
+      _ar ? 'تعذّر التحقق، تحقق من الإنترنت' : 'Could not check, check your internet';
+  String get phoneLabel => _ar ? 'رقم الهاتف' : 'Phone number';
+  String get optional => _ar ? '(اختياري)' : '(optional)';
+  String get phoneNote => _ar
+      ? 'لا يُستخدم للتحقق أو الدخول حالياً'
+      : 'Not used for verification or sign-in for now';
+  String get saveContinue => _ar ? 'حفظ ومتابعة' : 'Save and continue';
+  String get nameInvalid => _ar
+      ? 'أدخل اسمك (٢ إلى ٤٠ حرفاً)'
+      : 'Enter your name (2 to 40 characters)';
+  String get usernameInvalid => _ar
+      ? 'اسم المستخدم من ٣ إلى ٢٠ حرفاً: إنجليزية وأرقام و _'
+      : 'Username: 3 to 20 characters, English letters, numbers and _';
+  String get phoneInvalid =>
+      _ar ? 'رقم الهاتف غير صحيح' : 'Invalid phone number';
+  String get gateError => _ar
+      ? 'تعذّر تحميل ملفك، تحقق من الإنترنت'
+      : 'Could not load your profile, check your internet';
+  String get retry => _ar ? 'إعادة المحاولة' : 'Retry';
+  String get homePending => _ar
+      ? 'الصفحة الرئيسية للمحادثات قيد التصميم'
+      : 'The chats home screen is in design';
+
+  String profileError(ProfileError e) {
+    switch (e) {
+      case ProfileError.usernameTaken:
+        return usernameTaken;
+      case ProfileError.imageFailed:
+        return _ar
+            ? 'تعذّر رفع الصورة، جرّب صورة أخرى'
+            : 'Could not upload the photo, try another one';
+      case ProfileError.network:
+        return _ar
+            ? 'تعذّر الحفظ، تحقق من الإنترنت'
+            : 'Could not save, check your internet';
+    }
+  }
 
   // بعد الدخول (مؤقت)
   String get profilePlaceholder =>

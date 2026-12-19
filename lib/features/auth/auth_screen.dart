@@ -4,7 +4,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/auth_service.dart';
 import '../../shared/widgets/wensa_logo.dart';
-import '../onboarding/profile_placeholder_screen.dart';
+import '../profile/profile_gate.dart';
 import 'forgot_password_screen.dart';
 
 /// شاشة إنشاء الحساب / تسجيل الدخول (بريد وكلمة مرور) - تصميم معتمد.
@@ -60,7 +60,7 @@ class _AuthScreenState extends State<AuthScreen> {
         await AuthService.signIn(email, _pass.text);
       }
       if (!mounted) return;
-      nav.pushReplacement(fadeRoute(const ProfilePlaceholderScreen()));
+      nav.pushReplacement(fadeRoute(const ProfileGate()));
     } on AuthFailure catch (e) {
       if (mounted) setState(() => _error = s.authError(e.error));
     } finally {

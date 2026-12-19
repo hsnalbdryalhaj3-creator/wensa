@@ -8,7 +8,7 @@ import '../../core/fade_route.dart';
 import '../../core/l10n/strings.dart';
 import '../../data/auth_service.dart';
 import '../auth/auth_screen.dart';
-import '../onboarding/profile_placeholder_screen.dart';
+import '../profile/profile_gate.dart';
 import '../onboarding/language_screen.dart';
 
 /// شاشة البداية (Splash) - تصميم معتمد.
@@ -54,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen>
     if (!chosen) {
       page = const LanguageScreen();
     } else if (AuthService.isSignedIn) {
-      page = const ProfilePlaceholderScreen();
+      page = const ProfileGate();
     } else {
       page = const AuthScreen();
     }
